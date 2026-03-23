@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "DEBUG (OpenOCD)",
+            "type": "cppdbg",
+            "request": "launch",
+            "cwd": "${workspaceRoot}",
+            "program": "${workspaceRoot}/build/${workspaceRootFolderName}.elf",
+            "args": [],
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\Users\\Buğra\\Desktop\\arm-gnu-toolchain-15.2.rel1-mingw-w64-i686-arm-none-eabi\\bin\\arm-none-eabi-gdb.exe" ,
+            "setupCommands": [
+                {
+                    "text": "-target-select extended-remote | openocd -f interface/stlink.cfg -c 'set CPUTAPID 0x2ba01477' -f target/stm32f1x.cfg -c \"gdb_port pipe; log_output openocd.log\"",
+                    "description": "connect to target",
+                    "ignoreFailures": false
+                }
+            ],
+            "postRemoteConnectCommands": [
+    {
+        "text": "monitor reset halt",
+        "description": "Önce çipi durdur ki yükleme sırasında çakışma olmasın",
+        "ignoreFailures": false
+    },
+    {
+        "text": "file build/${workspaceRootFolderName}.elf",
+        "ignoreFailures": false
+    },
+    {
+        "text": "load",
+        "description": "Yeni kodu çipe yükle",
+        "ignoreFailures": false
+    },
+    {
+        "text": "monitor reset halt",
+        "description": "Kodu yükledikten sonra çipi baştan başlat ama DONDUR",
+        "ignoreFailures": false
+    },
+   
+]
+        }
+    ]
+}
